@@ -15,19 +15,28 @@ MCVerify 是一个 **「进服验证码 + QQ 群放行」门禁** 的 Bukkit 插
 它有两种接码通道（见下方「验证通道」），**不依赖任何外部 HTTP 验证服务**。
 
 > 如果你要的是「多账户正版登录兼容（LittleSkin / 自建皮肤站 + 正版同服）」，
-> 请去 [`mc-multilogin-compat`](https://github.com/ssc2991lyh/mc-multilogin-compat)
-> 或 [`mc-multilogin-verify-plugin`](https://github.com/ssc2991lyh/mc-multilogin-verify-plugin)（合并版）。
+> 那是**另一个独立项目** [`mc-multilogin`](https://github.com/ssc2991lyh/mc-multilogin)。
+> 两条项目线互不绑定、各装各的，**不存在「联合版」**，也不要把两者塞进同一个包名。
 
-## 三种部署形态
+## 项目线
 
-| 仓库 | 内容 | 是否含 mcverify |
+| 仓库 | 内容 | 包名 |
 | --- | --- | --- |
-| `mc-multilogin-compat` | 纯登录兼容（多账户正版） | ❌ 不含 |
-| `mc-multilogin-verify-plugin` | 登录兼容 + 内置 mcverify 转发 | ✅ 内置 |
-| `mc-verify-plugin`（本仓库） | **仅** mcverify 门禁，独立 JAR | ✅ 仅此 |
+| [`mc-multilogin`](https://github.com/ssc2991lyh/mc-multilogin) | 多账户正版登录兼容（不含任何门禁） | `net.wifil.mcmultilogin` |
+| `mc-verify-plugin`（本仓库） | **仅**进服验证码门禁，独立 JAR | `net.wifil.mcverify` |
 
-本仓库的 JAR 与联合版**二选一**安装即可，二者共用同一份 `verify.json` /
-`verifyconfig.json` 约定；不要两个同时装（会重复接管登录事件）。
+两者可以同时装（登录兼容 + 门禁是两件事，事件互不重叠）；但**代码不共享、不打包到一起**。
+
+## 兼容矩阵（实测）
+
+| 项目 | 结果 |
+| --- | --- |
+| Purpur 26.4 实机加载 | ✅ 插件启用，门禁加载，OneBot 入站监听 8766 正常 |
+| 编译矩阵 26.1.2 / 26.2 / 26.3 / 26.4 | ✅ 四版 paper-api 均编译通过（11 class） |
+| Arclight / Leaves | 26.x 无可用构建（Arclight 最新 26.1.2，Leaves 最新 1.21.11） |
+
+复合编译矩阵由 `tools/build-matrix.py` 提供，CI 里的 `compat-matrix` job 会自动跑。
+
 
 ## 验证通道
 
